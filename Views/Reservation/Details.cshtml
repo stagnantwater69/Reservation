@@ -1,0 +1,40 @@
+﻿@model ReservationApp.Models.Reservation
+@{
+    ViewData["Title"] = "Reservation Confirmation";
+}
+
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h2 class="text-center text-success mb-4">✅ Reservation Submitted Successfully!</h2>
+        <p class="text-center">Here are the details of your reservation:</p>
+        <hr />
+
+        <div class="row">
+            <div class="col-md-6">
+                <h5>Basic Information</h5>
+                <p><strong>Organization:</strong> @Model.OrganizationName</p>
+                <p><strong>Activity Title:</strong> @Model.ActivityTitle</p>
+                <p><strong>Speaker:</strong> @Model.Speaker</p>
+                <p><strong>Venue:</strong> @Model.Venue</p>
+                <p><strong>Participants:</strong> @Model.Participants</p>
+                <p><strong>Nature of Activity:</strong> @Model.NatureOfActivity</p>
+            </div>
+
+            <div class="col-md-6">
+                <h5>Schedule Details</h5>
+                <p><strong>Date Needed:</strong> @Model.DateNeeded.ToString("MMMM dd, yyyy")</p>
+                <p><strong>Start Time:</strong> @Model.TimeFrom</p>
+                <p><strong>End Time:</strong> @Model.TimeTo</p>
+                <p><strong>Purpose:</strong> @Model.Purpose</p>
+                <p><strong>Equipment Needed:</strong> @Model.EquipmentNeeded</p>
+                <p><strong>Source of Funds:</strong> @Model.SourceOfFunds</p>
+            </div>
+        </div>
+
+        <hr />
+        <div class="text-center">
+            <a href="@Url.Action("Index", "Reservation")" class="btn btn-primary btn-lg">Back to Reservation Form</a>
+            <a href="@Url.Action("List", "Reservation")" class="btn btn-success btn-lg">View All Reservations</a>
+        </div>
+    </div>
+</div>
